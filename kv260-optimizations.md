@@ -93,16 +93,18 @@ In the November 12 HLS comparison for `conv_block3_reuse`, the narrower intermed
 | FF | 57,337 | 53,117 | −7.4% |
 | DSP | 231 | 255 | +10.4% |
 
-## Supporting implementation details
+## 5. Trivial Techniques 
 
-I reduced the configured stream FIFO depth from 64 to 16 entries and partitioned the bias and fully connected arrays to support their access patterns. The sequential parameter loader targets an initiation interval of one cycle with `PIPELINE II=1`.
+### Supporting Implementation
 
-## Current bottleneck: parameter loading
+I reduced the configured stream FIFO depth from 64 to 16 entries. The sequential parameter loader targets an initiation interval of one cycle with `PIPELINE II=1`.
 
-Before the DATAFLOW region starts, the accelerator copies weights and biases into internal arrays. In the 100 MHz Vivado RTL simulation, that preload took **3.434 ms of the 5.969 ms inference (57.5%)**. It exceeded the HLS load estimate of 0.763 ms by 2.671 ms, accounting for about 89% of the total estimation gap. The transfer path is the first place I would look to reduce frame latency.
+### Current Bottleneck 
 
-## Early HLS study: MAC cascade and memory banking
+In the 100 MHz Vivado RTL simulation, that preload took **3.434 ms of the 5.969 ms inference (57.5%)**. It exceeded the HLS load estimate of 0.763 ms by 2.671 ms, accounting for about 89% of the total estimation gap. The transfer path is the first place I would look to reduce frame latency.
 
-In an earlier cascaded MAC design, I changed the bank count from six to eight to simplify bank indexing. HLS estimated **78 DSPs with six banks and 9 DSPs with eight banks**, with the same estimated latency of 4.354 ms in both configurations.
+### DSP Packing
+
+Our DSP is 32 bits based. When we calculate 8 × 8 bits multiplications, only lower 16 bits are used and upper 16 bits are remaining unused, which is inefficient. I found a reference from AMD doing two multiplications at the same time inside a single DSP. I'm not sure if I can implement it on HLS, it could be future work.
 
 [Accelerator implementation and timing breakdown on GitHub](https://github.com/heewonianlee/cnn-hls-accelerator)
