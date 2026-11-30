@@ -84,7 +84,14 @@ I used signed `ap_int` types for the intermediate values and explicitly mapped s
 
 ### Result
 
-The datapath keeps the 23-bit reduction result through accumulation, then applies a layer-specific shift during requantization. The next layer receives one 8-bit value per activation.
+In the November 12 HLS comparison for `conv_block3_reuse`, the narrower intermediates reduced estimated LUT and FF use. Estimated block latency stayed at **2.603 ms**, and DSP use increased.
+
+| Block 3 HLS estimate | Before narrowing | After narrowing | Change |
+| --- | ---: | ---: | ---: |
+| Latency | 2.603 ms | 2.603 ms | 0.000 ms |
+| LUT | 81,390 | 77,071 | −5.3% |
+| FF | 57,337 | 53,117 | −7.4% |
+| DSP | 231 | 255 | +10.4% |
 
 ## Supporting implementation details
 
