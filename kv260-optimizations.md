@@ -68,7 +68,23 @@ It is also logically correct, because logical weight banks after packing is 9 ti
 
 ## 4. Arithmetic & Bit-Width Optimization
 
-I used INT8 weights and activations and explicitly mapped selected multiplications to DSPs. In one convolution datapath, an INT8 × INT8 multiply produces a 16-bit product. The partial sum uses 19 bits, and the reduction uses 23 bits. A layer-specific shift requantizes the result to INT8 for the next layer.
+### Why
+
+An INT8 activation and an INT8 weight can produce a product that exceeds the INT8 range. Adding products requires more range again, so I chose the width of each arithmetic stage separately.
+
+### How
+
+I used signed `ap_int` types for the intermediate values and explicitly mapped selected multiplications to DSPs. The table follows one convolution datapath.
+
+| Stage | Width | Operation |
+| --- | ---: | --- |
+| Product | 16 bits | Multiply an INT8 activation by an INT8 weight. |
+| Partial sum | 19 bits | Accumulate products within a group. |
+| Reduction | 23 bits | Combine the partial sums. |
+
+### Result
+
+The datapath keeps the 23-bit reduction result through accumulation, then applies a layer-specific shift during requantization. The next layer receives one 8-bit value per activation.
 
 ## Supporting implementation details
 
