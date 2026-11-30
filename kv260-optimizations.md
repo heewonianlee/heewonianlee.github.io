@@ -32,8 +32,6 @@ HLS synthesis estimates for Conv Block 3:
 | FF | 79,159 | 53,117 | **−32.9%** |
 | BRAM_18K | 19 | 19 | No change |
 
-Reusing the MAC lanes freed 194 DSPs for the rest of the CNN at the cost of 0.873 ms of additional Block 3 latency.
-
 ## 2. Data Reuse & Streaming
 
 Within each convolution, a line buffer retains recent rows while a sliding window reuses the activations shared by adjacent 3 × 3 windows. Between layers, I passed intermediate activations through `hls::stream` FIFOs. HLS `DATAFLOW` lets a downstream layer start once it has enough input, so intermediate feature maps stay on chip throughout inference.
