@@ -93,6 +93,8 @@ In the November 12 HLS comparison for `conv_block3_reuse`, the narrower intermed
 | FF | 57,337 | 53,117 | −7.4% |
 | DSP | 231 | 255 | +10.4% |
 
+Actually it was different from what I expected, because DSP use had increased. I guess it's because I used several data size that is not power of 2, so the compiler generated unnecessary structures to match this bits architectures. 
+
 ## 5. Trivial Techniques 
 
 ### Supporting Implementation
