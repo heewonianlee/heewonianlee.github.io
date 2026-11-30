@@ -51,11 +51,11 @@ DDR memory access counts and the latency for fetching weights are reduced. The a
 
 ### Why
 
-Each active MAC lane in Conv Block 3 needs nine INT8 weights to compute a 3 × 3 convolution in parallel. Storing each tap in a separate bank required nine logical weight banks per lane.
+Each MAC lane in Conv Block 3 needs 9 INT8 weights to compute a 3 × 3 convolution in parallel. Storing each tap in a separate bank required nine logical weight banks (BRAMs) per lane.
 
 ### How
 
-I packed the nine weights for each kernel into one 72-bit word (9 × 8 bits). A single read then supplies all nine taps to one lane. I used `ARRAY_PARTITION` along the lane dimension so all active lanes could read their own words concurrently. I used storage binding to map the on-chip arrays to LUTRAM or BRAM.
+I packed the nine weights for each into one 72-bit word (9 × 8 bits). A single read supplies all nine taps to one lane. I used `ARRAY_PARTITION` along the lane dimension so that all active lanes can read their own words concurrently, using on-chip LUTRAM or BRAM.
 
 ### Result
 
@@ -64,7 +64,7 @@ I packed the nine weights for each kernel into one 72-bit word (9 × 8 bits). A 
 | `Conv3_1` | 16 | 144 | 16 |
 | `Conv3_2` | 32 | 288 | 32 |
 
-Both layers use one logical bank per lane while still supplying nine weights per lane per read.
+It is also logically correct, because logical weight banks after packing is 9 times smaller than the original one.
 
 ## 4. Arithmetic & Bit-Width Optimization
 
