@@ -12,13 +12,13 @@ permalink: /projects/kv260/optimizations/
 
 ### Why
 
-Full channel-level parallelism in the deeper convolution layers consumed enough FPGA resources to make full-CNN integration difficult.
+Full channel-level parallelism in the deeper convolution layers consumed excessive FPGA resources to make full integration difficult.
 
 ### How
 
-- I used two-lane processing in Conv Block 1 to increase parallelism in the early layers.
+- I used two-lane processing (2 channels at the same time) in Conv Block 1 to increase parallelism.
 - In Conv Block 3, I reused each set of MAC lanes across two phases. `Conv3_1` processed 32 input channels with 16 lanes per phase. `Conv3_2` processed 64 input channels with 32 lanes per phase.
-- Within each lane, all nine taps of the 3 × 3 kernel still ran in parallel.
+- Within each lane, all 9 elements of the 3 × 3 kernel ran in parallel (loop unrolling).
 
 ### Result
 
@@ -36,11 +36,11 @@ HLS synthesis estimates for Conv Block 3:
 
 ### Why
 
-Adjacent 3 × 3 convolution windows share input activations. Fetching each window independently would reread those values. Between layers, staging a feature map in DDR would add a write by the producing layer and a read by the consuming layer.
+Adjacent 3 × 3 convolution windows share input activations. Fetching all the elements again is inefficient. Between layers, I used a line buffer for data reuse.
 
 ### How
 
-- **Within a layer**, I buffered recent input rows on chip. When the window shifts right by one position, it retains two columns and takes in one new column.
+- **Within a layer**, When the window shifts right by one position, it retains two columns and takes in one new column (line buffer).
 - **Between layers**, I connected stages with `hls::stream` FIFOs inside an HLS `DATAFLOW` region. Each stage can start once enough input arrives to produce its first output.
 
 ### Result
