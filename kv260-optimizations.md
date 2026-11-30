@@ -34,7 +34,18 @@ HLS synthesis estimates for Conv Block 3:
 
 ## 2. Data Reuse & Streaming
 
-Within each convolution, a line buffer retains recent rows while a sliding window reuses the activations shared by adjacent 3 × 3 windows. Between layers, I passed intermediate activations through `hls::stream` FIFOs. HLS `DATAFLOW` lets a downstream layer start once it has enough input, so intermediate feature maps stay on chip throughout inference.
+### Why
+
+Adjacent 3 × 3 convolution windows share input activations. Fetching each window independently would reread those values. Between layers, staging a feature map in DDR would add a write by the producing layer and a read by the consuming layer.
+
+### How
+
+- **Within a layer**, I buffered recent input rows on chip. When the window shifts right by one position, it retains two columns and takes in one new column.
+- **Between layers**, I connected stages with `hls::stream` FIFOs inside an HLS `DATAFLOW` region. Each stage can start once enough input arrives to produce its first output.
+
+### Result
+
+For horizontally adjacent windows, the convolution reuses six of the nine activations per input channel. Intermediate feature maps stay on chip, eliminating the DDR write and read at each streamed layer boundary. The accelerator still reads the input features from DDR and writes the two final logits back to DDR.
 
 ## 3. Memory Architecture Optimization
 
