@@ -70,7 +70,7 @@ It is also logically correct, because logical weight banks after packing is 9 ti
 
 ### Why
 
-An INT8 activation and an INT8 weight can produce a product that exceeds the INT8 range. Adding products requires more range again, so I chose the width of each arithmetic stage separately.
+An INT8 activation and an INT8 weight can produce a product that exceeds the INT8 range. So I chose the width of each arithmetic stage separately, so that each data could perfectly fit into.
 
 ### How
 
