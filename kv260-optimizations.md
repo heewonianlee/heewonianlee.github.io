@@ -45,7 +45,7 @@ Adjacent 3 × 3 convolution windows share input activations. Fetching all the el
 
 ### Result
 
-For horizontally adjacent windows, the convolution reuses six of the nine activations per input channel. Intermediate feature maps stay on chip, eliminating the DDR write and read at each streamed layer boundary. The accelerator still reads the input features from DDR and writes the two final logits back to DDR.
+DDR memory access counts and the latency for fetching weights are reduced. The accelerator still reads the input features from DDR and writes the two final logits back to DDR.
 
 ## 3. Memory Architecture Optimization
 
