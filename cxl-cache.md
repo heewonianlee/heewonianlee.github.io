@@ -8,7 +8,7 @@ permalink: /projects/cxl-cache/
 
 # DRAM Cache Granularity for CXL-Attached SSDs
 
-Dowon Kim and Heewon Lee · Yonsei University capstone  
+Dowon Kim and Heewon Lee · Yonsei University  
 Advised by Professor Won Woo Ro
 
 [Capstone paper (PDF, 13 pages)]({{ '/assets/cxl/capstone-paper.pdf' | relative_url }})
