@@ -21,9 +21,24 @@ We kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 
 
 Wang et al., *A Full-System Simulation Framework for CXL-Based SSD Memory System* (2025), provided our baseline. Their gem5- and SimpleSSD-based simulator uses a DRAM cache with 4 KB entries. We used its 4 KB FIFO configuration as the comparison point for Viper.
 
-## [Implementation]({% link cxl-implementation.md %})
+## Implementation
 
-Follow a memory request from the application to the SSD and see where we varied the DRAM cache entry size.
+Viper and YCSB ran in a Linux guest under gem5. The physical address determined whether a request went to local DRAM or the CXL device (Figure 1). On the CXL-SSD's cached path, DRAM served cache hits and the miss status handling register tracked outstanding requests to the SSD backend (Figure 2).
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;max-width:540px;">
+  <figure style="margin:0;">
+    <a href="{{ '/assets/cxl/memory-request-path.png' | relative_url }}"><img src="{{ '/assets/cxl/memory-request-path.png' | relative_url }}" alt="A physical address selects local DRAM or the CXL device." style="display:block;width:100%;height:200px;object-fit:contain;cursor:zoom-in;"></a>
+    <figcaption><small>Figure 1. Routing a memory request.</small></figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <a href="{{ '/assets/cxl/cache-backend-path.png' | relative_url }}"><img src="{{ '/assets/cxl/cache-backend-path.png' | relative_url }}" alt="The CXL-SSD serves a cache hit from DRAM and sends a miss to the SSD backend." style="display:block;width:100%;height:200px;object-fit:contain;cursor:zoom-in;"></a>
+    <figcaption><small>Figure 2. Inside the CXL-SSD.</small></figcaption>
+  </figure>
+</div>
+
+[Original figures in the capstone paper (p. 3)]({{ '/assets/cxl/capstone-paper.pdf' | relative_url }}#page=3)
+
+We changed the size of the DRAM cache entry shown in Figure 2. A 64 B entry lets the cache track parts of one 4 KB SSD page independently. A 16 KB entry groups four backend pages under one cache entry.
 
 ## Result
 
