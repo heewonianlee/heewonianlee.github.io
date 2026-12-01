@@ -13,7 +13,7 @@ I'm Ian, an Electrical and Electronic Engineering undergraduate at Yonsei Univer
 
 At MSU's HATLab, I use Vitis HLS to build a CNN accelerator for speaker verification. I compare convolution designs by latency, DSP use, and on-chip memory use, then integrate the accelerator with the processing system in Vivado.
 
-### [DRAM caching for CXL-attached SSDs]({{ '/projects/cxl-cache/' | relative_url }})
+### [DRAM Cache Granularity for CXL-Attached SSDs]({{ '/projects/cxl-cache/' | relative_url }})
 
 For my Yonsei capstone, I studied how the amount of data cached per entry affects throughput. I compared cache granularities from 64 bytes to 16 KB across reads, updates, deletes, and inserts.
 
