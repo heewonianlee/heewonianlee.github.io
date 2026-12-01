@@ -1,12 +1,12 @@
 ---
 layout: default
-title: CNN Accelerator for MNIST Inference
+title: A CNN Accelerator for MNIST Inference
 permalink: /projects/mnist-rtl/
 ---
 
 [← All projects]({{ '/' | relative_url }}#selected-projects)
 
-# CNN Accelerator for MNIST Inference
+# A CNN Accelerator for MNIST Inference
 
 
 For Yonsei University's EEE3551 course, our three-person team built a Verilog CNN accelerator to classify 28 × 28 MNIST images. We agreed on a common input/output interface for the layer modules so we could develop each layer independently and then integrate them into the full accelerator.

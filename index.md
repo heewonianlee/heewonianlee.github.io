@@ -17,6 +17,6 @@ At MSU's HATLab, I use Vitis HLS to build a CNN accelerator for speaker verifica
 
 For my Yonsei capstone, I studied how the amount of data cached per entry affects throughput. I compared cache granularities from 64 bytes to 16 KB across reads, updates, deletes, and inserts.
 
-### [CNN Accelerator for MNIST Inference]({{ '/projects/mnist-rtl/' | relative_url }})
+### [A CNN Accelerator for MNIST Inference]({{ '/projects/mnist-rtl/' | relative_url }})
 
 I implemented an FPGA accelerator for MNIST classification. The design uses pipelined processing elements, reuses data across convolutions, and prefetches weights from DDR3.
