@@ -11,7 +11,7 @@ permalink: /projects/mnist-rtl/
 
 For Yonsei University's EEE3551 course, our three-person team built a Verilog CNN accelerator for 28 × 28 MNIST images. The accelerator took **5,646 cycles (56.5 µs) per image**. Timing the full application revealed that loading data on the MicroBlaze dominated runtime. Enabling its data cache reduced the 10,000-image run from **105.333 s to 3.694 s**.
 
-[Team presentation (PDF, 43 slides)]({{ '/assets/mnist/CNN_Accelerator.pdf' | relative_url }}) · [Original Korean filename (same PDF)]({{ '/assets/mnist/지시설-발표자료.pdf' | relative_url }})
+[Team Presentation]({{ '/assets/mnist/CNN_Accelerator.pdf' | relative_url }})
 
 Gyumin Kim, Heewon Lee, and Jaewoo Shin · Team 3 · June 12, 2026
 
