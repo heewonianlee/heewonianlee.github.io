@@ -1,12 +1,12 @@
 ---
 layout: default
-title: A Verilog accelerator for handwritten digits
+title: CNN Accelerator for MNIST Inference
 permalink: /projects/mnist-rtl/
 ---
 
 [← All projects]({{ '/' | relative_url }}#selected-projects)
 
-# A Verilog accelerator for handwritten digits
+# CNN Accelerator for MNIST Inference
 
 
 For Yonsei University's EEE3551 course, our 3 team members built a Verilog CNN accelerator for 28 × 28 MNIST images. The accelerator took **5,646 cycles (56.5 µs) per image**. Timing the full application revealed that loading data on the MicroBlaze dominated runtime. 
