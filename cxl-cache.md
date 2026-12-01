@@ -23,7 +23,7 @@ Wang et al., *A Full-System Simulation Framework for CXL-Based SSD Memory System
 
 ## Implementation
 
-Viper and YCSB ran in a Linux guest under gem5. The physical address determined whether a request went to local DRAM or the CXL device (Figure 1). On the CXL-SSD's cached path, DRAM served cache hits and the miss status handling register tracked outstanding requests to the SSD backend (Figure 2).
+Viper and YCSB ran in a Linux under gem5. The physical address determined whether a request went to local DRAM or the CXL device (Figure 1). On the CXL-SSD's cached path, DRAM served cache hits and the miss status handling register tracked outstanding requests to the SSD backend (Figure 2).
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;max-width:540px;">
   <figure style="margin:0;">
@@ -38,7 +38,7 @@ Viper and YCSB ran in a Linux guest under gem5. The physical address determined 
 
 [Original figures in the capstone paper (p. 3)]({{ '/assets/cxl/capstone-paper.pdf' | relative_url }}#page=3)
 
-We changed the size of the DRAM cache entry shown in Figure 2. A 64 B entry lets the cache track parts of one 4 KB SSD page independently. A 16 KB entry groups four backend pages under one cache entry.
+We changed the size of the DRAM cache entry shown in Figure 2. For example, A 64 B entry lets the cache track parts of one 4 KB SSD page independently. A 16 KB entry groups four backend pages under one cache entry.
 
 ## Result
 
