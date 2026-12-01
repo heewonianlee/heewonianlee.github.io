@@ -1,12 +1,12 @@
 ---
 layout: default
-title: DRAM Cache Granularity for CXL-Attached SSDs
+title: Granularity-Aware DRAM Cache Design for CXL-SSD
 permalink: /projects/cxl-cache/
 ---
 
 [← All projects]({{ '/' | relative_url }}#selected-projects)
 
-# DRAM Cache Granularity for CXL-Attached SSDs
+# Granularity-Aware DRAM Cache Design for CXL-SSD
 
 Dowon Kim and Heewon Lee · Yonsei University  
 Advised by Professor Won Woo Ro

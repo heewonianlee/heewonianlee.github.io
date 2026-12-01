@@ -16,7 +16,7 @@ I'm Ian, an Electrical and Electronic Engineering undergraduate at Yonsei Univer
 
 At MSU's HATLab, I use Vitis HLS to build a CNN accelerator for speaker verification. I compare convolution designs by latency, DSP use, and on-chip memory use, then integrate the accelerator with the processing system in Vivado.
 
-### [DRAM Cache Granularity for CXL-Attached SSDs]({{ '/projects/cxl-cache/' | relative_url }})
+### [Granularity-Aware DRAM Cache Design for CXL-SSD]({{ '/projects/cxl-cache/' | relative_url }})
 {: style="margin-bottom: 0;" }
 
 <div style="margin-bottom: 1lh;"><small>Senior Capstone Design · Yonsei University</small></div>
