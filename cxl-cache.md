@@ -15,7 +15,7 @@ Advised by Professor Won Woo Ro
 
 ## Summary
 
-My teammate and I kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 B to 16 KB. I worked through the full research process, from reviewing prior work and framing the question to running full-system simulations, analyzing Viper and YCSB workloads, writing the paper, and presenting our findings.
+We kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 B to 16 KB. I worked through the full research process, from reviewing prior work and framing the question to running full-system simulations, analyzing Viper and YCSB workloads, writing the paper, and presenting our findings.
 
 ## Reference
 
