@@ -1,18 +1,16 @@
 ---
 layout: default
-title: A CNN Accelerator for MNIST Inference
+title: CNN Accelerator for MNIST Inference
 permalink: /projects/mnist-rtl/
 ---
 
 [← All projects]({{ '/' | relative_url }}#selected-projects)
 
-# A CNN Accelerator for MNIST Inference
+# CNN Accelerator for MNIST Inference
 
 
-For Yonsei University's EEE3551 course, our three-person team built a Verilog CNN accelerator to classify 28 × 28 MNIST images. We agreed on a common input/output interface for the layer modules so we could develop each layer independently and then integrate them into the full accelerator.
-
-I implemented the first convolutional layer (Conv1) and the fully connected (FC) layer. I also handled weight preprocessing and organized the data into memory banks to support parallel reads. For the FC layer, I packed 16 channel weights into each 128-bit word so a single read supplied all 16 channels.
-
+For Yonsei University's EEE3551 course, our 3 team members built a Verilog CNN accelerator for 28 × 28 MNIST images. 
+Since this was team project, we highly considered modularity, 
 The accelerator took **5,646 cycles (56.5 µs) per image**. Timing the full application revealed that loading data on the MicroBlaze dominated runtime. 
 
 [Team Presentation]({{ '/assets/mnist/CNN_Accelerator.pdf' | relative_url }})
