@@ -16,7 +16,7 @@ Gyumin Kim, Heewon Lee, and Jaewoo Shin · Team 3 · June 12, 2026
 
 ## How the layers share hardware
 
-A top-level finite-state machine runs Conv1, Conv2, max pooling, and the fully connected layer in sequence. Each stage controls its own pipeline and signals completion. Adjacent stages share BRAM, with the scheduler granting the active stage access to its address bus (slides 2–12).
+A top-level FSM runs Conv1, Conv2, max pooling, and the fully connected layer in sequence. Each stage controls its own pipeline and signals completion. Adjacent stages share BRAM, with the scheduler granting the active stage access to its address bus (slides 2–12).
 
 | Stage | Design decision | Cycles per image |
 | --- | --- | ---: |
