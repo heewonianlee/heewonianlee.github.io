@@ -30,7 +30,7 @@ Conv2 accounts for about 49% of the accelerator cycles. Computing four output ch
 
 ## Feeding the parallel datapath
 
-The MicroBlaze writes 32-bit words. Asymmetric BRAM ports let the accelerator read operands at the width each layer needs. Conv1 reads one nine-weight kernel through a 128-bit port. Conv2 reads 72 weights through a 1,024-bit port, with 576 bits carrying weights. For the fully connected layer, the team transposed the weight layout so each 128-bit word holds one weight from each of the 16 channels for the same spatial position. This reduced the scheduled work per class from **2,304 cycles to 144** (slides 23–34).
+The MicroBlaze writes 32-bit words. Asymmetric BRAM ports let the accelerator read operands at the width each layer needs. Conv1 reads one nine-weight kernel through a 128-bit port. Conv2 reads 72 weights through a 1,024-bit port, with 576 bits carrying weights. For the FC layer, the team transposed the weight layout so each 128-bit word holds one weight from each of the 16 channels at the same time. This reduced the scheduled work per class from **2,304 cycles to 144** (slides 23–34).
 
 ## What limited end-to-end performance
 
@@ -43,6 +43,7 @@ The dataset and model occupied about 10 MB, compared with 607.5 KB of on-chip BR
 | Application with 32 KB data cache | 3.694 s | 10,000 images, averaging 0.369 ms/image |
 | Verification | 10,000/10,000 correct | The team also reported zero mismatched logits against its reference. |
 
+We verified there is no difference between using cache or not, before applying cache.
 The cache change delivered a **28.5× end-to-end speedup**. Conv2 was the longest hardware stage, but the largest measured application gain came from the processor's data path.
 
 ## FPGA resources and power
