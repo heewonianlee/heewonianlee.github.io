@@ -42,6 +42,17 @@ Viper and YCSB ran in a Linux under gem5. The physical address determined whethe
 
 We changed the size of the DRAM cache entry shown in Figure 2. For example, A 64 B entry lets the cache track parts of one 4 KB SSD page independently. A 16 KB entry groups four backend pages under one cache entry.
 
+### Adaptive cache entry sizes
+
+We also tested policies that select the DRAM cache entry size at runtime. We varied request sizes in YCSB and compared how the policies handled different access patterns.
+
+| Policy | Workload | How it selects the entry size |
+| --- | --- | --- |
+| Frontier | Viper, YCSB | Uses the larger entry only when a write appears to extend the current write address frontier. In YCSB, we tested two size pairs: 2 KB / 8 KB and 4 KB / 16 KB. |
+| Tri-modal | Viper | Selects among three entry sizes: 64 B, 4 KB, and 16 KB. |
+| Random64-Seq4K | Viper | Uses the distance between request addresses to choose 64 B for random-like accesses and 4 KB for sequential-like accesses. |
+| Read4K/Write16K | Viper | Uses 4 KB for reads and 16 KB for writes. |
+
 ## Result
 
 | Viper operation | Best entry size tested | Throughput gain over 4 KB FIFO |
