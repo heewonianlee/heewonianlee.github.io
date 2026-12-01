@@ -62,4 +62,12 @@ We also tested policies that select the DRAM cache entry size at runtime. We var
 | Delete | 64 B | +11.8% |
 | Insert | 16 KB | +11.5% |
 
-YCSB showed why the choice also depends on cache coverage. Larger entries benefited workloads with spatial locality, but their throughput advantage became less consistent as the cache covered a smaller share of the working set.
+In Viper, fixed 4 KB entries were a useful baseline, but none of the four operations reached peak throughput at 4 KB. The trade-off was largest for Insert: the 64 B entries that worked best for Get, Update, and Delete cut Insert throughput by 91.7% relative to 4 KB FIFO.
+
+[![Figure 12. Frontier gains 1.90% in mean YCSB throughput over fixed 4 KB and trails fixed 8 KB by 4.05%.]({{ '/assets/cxl/frontier-ycsb.png' | relative_url }})]({{ '/assets/cxl/frontier-ycsb.png' | relative_url }})
+
+*Figure 12. YCSB throughput, variability, and loss for Frontier (4 KB + 16 KB), relative to fixed 4 KB and 8 KB entries.*
+
+Our Frontier policy adapted the entry size to the write pattern. Across the tested YCSB workloads, it **reduced the worst observed throughput loss by 0.94 percentage points** and raised mean throughput by **1.90%** compared with fixed 4 KB. Fixed 8 KB still achieved higher mean throughput. The benefit of adaptation was a smaller downside when workload conditions changed.
+
+[Worst-loss comparison (Table 10, p. 10)]({{ '/assets/cxl/capstone-paper.pdf' | relative_url }}#page=10) · [Original figure (p. 11)]({{ '/assets/cxl/capstone-paper.pdf' | relative_url }}#page=11)
