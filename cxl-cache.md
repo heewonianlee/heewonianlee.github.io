@@ -15,7 +15,7 @@ Advised by Professor Won Woo Ro
 
 ## Summary
 
-How much data should a DRAM cache manage per entry when it sits in front of a CXL-attached SSD? My teammate and I kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 B to 16 KB. I worked through the full research process, from reviewing prior work and framing the question to running full-system simulations, analyzing Viper and YCSB workloads, writing the paper, and presenting our findings.
+My teammate and I kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 B to 16 KB. I worked through the full research process, from reviewing prior work and framing the question to running full-system simulations, analyzing Viper and YCSB workloads, writing the paper, and presenting our findings.
 
 ## Reference
 
