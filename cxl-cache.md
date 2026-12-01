@@ -15,6 +15,8 @@ Advised by Professor Won Woo Ro
 
 ## Summary
 
+We wondered whether using a 4 KB DRAM cache entry to match the SSD’s 4 KB page size could waste cache space. If the CPU requests only 64 B and never accesses the rest of that page, the unused data still takes up space in the device’s DRAM cache.
+
 We kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 B to 16 KB. I worked through the full research process, from reviewing prior work and framing the question to running full-system simulations, analyzing Viper and YCSB workloads, writing the paper, and presenting our findings.
 
 ## Reference
