@@ -21,6 +21,10 @@ We kept the SSD page size fixed at 4 KB and varied the cache entry size from 64 
 
 Wang et al., *A Full-System Simulation Framework for CXL-Based SSD Memory System* (2025), provided our baseline. Their gem5- and SimpleSSD-based simulator uses a DRAM cache with 4 KB entries. We used its 4 KB FIFO configuration as the comparison point for Viper.
 
+## [Implementation]({% link cxl-implementation.md %})
+
+Follow a memory request from the application to the SSD and see where we varied the DRAM cache entry size.
+
 ## Result
 
 | Viper operation | Best entry size tested | Throughput gain over 4 KB FIFO |
